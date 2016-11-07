@@ -1,6 +1,6 @@
-#Blockchain Recomposition
+#HodlerRecomposition
   
-I propose a system to achieve the strongest privacy in Bitcoin to date.  
+I propose a system that aims to achieve the strongest privacy in Bitcoin to date.  
   
 ## Abstract
 
@@ -12,11 +12,11 @@ It might also be worth to note, it does work with Bitcoin, without modification 
 
 ## Just how strong anonymity is it?  
 
-I suspect this method practically can provide much stronger anonymity, than any of the privacy centric altcoin, since this method borrows the liquidity of Bitcoin and as far as the Blockchain is concerned BlockchainRecomposition makes every transaction look like a direct person-to-person transaction.
+I suspect this method practically can provide much stronger anonymity, than any of the privacy centric altcoin, since this method borrows the liquidity of Bitcoin and as far as the Blockchain is concerned HodlerRecomposition makes every transaction look like a direct person-to-person transaction.
 
 ## Currently possible/ existing alternatives
 
-| |Centralized mixers|TumbleBit|BlockchainRecomposition|CoinJoin, CoinShuffle, etc...|CoinSwap|
+| |Centralized mixers|TumbleBit|HodlerRecomposition|CoinJoin, CoinShuffle, etc...|CoinSwap|
 |---|---|---|---|---|---|
 |Mixer cannot deanonymize its users| |[x]|[x]|[x]| |
 |Mixer cannot steal| |[x]| |[x]|[x]|
@@ -31,7 +31,7 @@ I suspect this method practically can provide much stronger anonymity, than any 
 - [ ] Mixer cannot deanonymize its users
 - [ ] Mixer cannot steal
 
-![](https://github.com/LyleNemDonald/BlockchainRecomposition/blob/master/1BR.png)
+![](https://github.com/LyleNemDonald/HodlerRecomposition/blob/master/1BR.png)
 
 Alice sends bitcoins to the Mixer, the Mixer sends unrelated bitcoins back to Alice, but to an other address of hers.  
   
@@ -44,11 +44,11 @@ The first problem we solve is that the transactions of the Mixer is recognizable
 - [ ] Mixer cannot steal
 
 One idea behind the system is that the **Mixer does not have to touch the Bitcoin network** at all. Why not let the users simply send money directly to each other?  
-The reason is because it complicates the user experience and blockchain analysis did not pose practical threats for centralized mixers in the past, however the blockchain surveillance industry is rapidly developing. More and more ways to make educated guesses are emerging. I suspect this is the reason why we did not see similar privacy protecting methods created in the past.  
+The reason is because it complicates the user experience and Blockchain analysis did not pose practical threats for centralized mixers in the past, however the Blockchain surveillance industry is rapidly developing. More and more ways to make educated guesses are emerging. I suspect this is the reason why we did not see similar privacy protecting methods created in the past.  
   
 First let's fix an amount that can be mixed, let's say 1 Bitcoin.
 
-![](https://github.com/LyleNemDonald/BlockchainRecomposition/blob/master/2BR1.png)
+![](https://github.com/LyleNemDonald/HodlerRecomposition/blob/master/2BR1.png)
 
 1. Mixer gives an other user's address to Alice.
 2. Alice sends 1 Bitcoin there.
@@ -58,8 +58,8 @@ When Alice's transaction confirmed the Mixer can give her address to another use
 This is a pure peer-to-peer exchange of bitcoins that cannot be recognized from the outside.  
 While it is extremely simple and could have been used almost from the beginning of Bitcoin, instead of the centralized mixers evolved in a way that they are themselves creating transactions. I suspect the reasons are:  
 - You have to use fixed amounts and that loweres the user experience.
-- Low user experience is not a good enough compromise for resisting a theoretical blockchain analysis attack (what will soon become a real threat, if not already is.)  
-- Resisting a blockchain analysis attack seems to be a minor threat when the main threat is that the mixer can deanonymizing you.  
+- Low user experience is not a good enough compromise for resisting a theoretical Blockchain analysis attack (what will soon become a real threat, if not already is.)  
+- Resisting a Blockchain analysis attack seems to be a minor threat when the main threat is that the mixer can deanonymizing you.  
 
 Which brings me to the next section.
 
@@ -69,7 +69,7 @@ We don't really want to let Alice request as much address as she wants, since th
 There might be several ways to solve it my idea is to make it expensive, and if attack is detected (meaning: many address is queried from the Mixer without funding it) then the Mixer can do something about it, like stop working or make the fee higher, or what have you. These are implementation details.  
 However making expensive degrades the user experience a little more, because it adds an additional step:  
 
-![](https://github.com/LyleNemDonald/BlockchainRecomposition/blob/master/2BR2.png)
+![](https://github.com/LyleNemDonald/HodlerRecomposition/blob/master/2BR2.png)
 
 1. First pay the fee.  
 2. When confirmed get the address.  
@@ -102,3 +102,8 @@ Alternatively you can simply believe me that it indeed works this way.
 The main thing to recognize M does not know whose puzzle it solved, it could be even Bob's or Satoshi's. So M has no idea A and A' are actually the same actors.
 
 ### Conclusion
+
+The privacy, provided by HodlerRecomposition, if implemented is poised to be the strongest we know today. Its only risk is the Mixer acting maliciously, therefore losing users losing money.  
+But to put it in context:  
+This risk is lower than using a centralized Bitcoin wallet, like CoinBase or any Bitcoin exchange, where users tend to park their money for long periods of times.  
+I would compare the risk to the risk of using ShapeShift. It enables you to exchange altcoins. You send bitcoin and altcoins come out. Actually the situation is even better, since HodlerRecomposition is not a target of those malicious hackers who are looking for financial gains, because it does not hold any money at any point of time, so there is nothing to steal from it.
