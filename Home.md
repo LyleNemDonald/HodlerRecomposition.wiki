@@ -81,4 +81,24 @@ However making expensive degrades the user experience a little more, because it 
 - [x] Mixer cannot deanonymize its users
 - [ ] Mixer cannot steal
 
-Let's put together the final system.
+Let's put together the final system. Now this is where things gets complicated.  
+This whole idea occured to me when I was researching [TumbleBit](https://eprint.iacr.org/2016/575.pdf) and in order to provide privacy against the Mixer we have to understand a part of it. Specifically a part of its puzzle solving protocol.  
+In order to completely understand what I will talk about here you might want to review the followings:  
+
+- [TumbleBit for the tumble-curious](https://joinmarket.me/blog/blog/tumblebit-for-the-tumble-curious/) - Blinding part  
+- [TumbleBit: An Untrusted Bitcoin-Compatible Anonymous Payment Hub](https://medium.com/@ffwang2/tumblebit-an-untrusted-bitcoin-compatible-anonymous-payment-hub-f0e322a4dce1#.q0kv2e197) - The first illustration, called "Overview of RSA Puzzles"  
+
+Alternatively you can simply believe me that it indeed works this way.
+
+#### The final workflow
+
+1. Alice, A requests a puzzle, z from the Mixer, M
+2. A with an other IP, A' requests an address for 0.1 bitcoins from M (totally unrealistic high fee).
+3. A' pays the address 1 btc, shows M she payed and gives a z* blinded z puzzle to M, too.
+4. M solves z*, the solution is e* and gives e* back to A'
+5. A unBlinds e*, that is e. So A now have the solution to her originally requested z puzzle.  
+6. A sends showes M it solved the puzzle (sends e and z) and sends her bitcoin address to the M and waiting for someone to pay her.  
+
+The main thing to recognize M does not know whose puzzle it solved. So M has no idea A and A' are actually the same actors.
+
+### Conclusion
