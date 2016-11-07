@@ -31,6 +31,8 @@ I suspect this method practically can provide much stronger anonymity, than any 
 - [ ] Mixer cannot deanonymize its users
 - [ ] Mixer cannot steal
 
+![](https://github.com/LyleNemDonald/BlockchainRecomposition/blob/master/1BR.png)
+
 Alice sends bitcoins to the Mixer, the Mixer sends unrelated bitcoins back to Alice, but to an other address of hers.  
   
 The first problem we solve is that the transactions of the Mixer is recognizable by Blockchain surveillance companies.
@@ -45,6 +47,8 @@ One idea behind the system is that the **Mixer does not have to touch the Bitcoi
 The reason is because it complicates the user experience and blockchain analysis did not pose practical threats for centralized mixers in the past, however the blockchain surveillance industry is rapidly developing. More and more ways to make educated guesses are emerging. I suspect this is the reason why we did not see similar privacy protecting methods created in the past.  
   
 First let's fix an amount that can be mixed, let's say 1 Bitcoin.
+
+![](https://github.com/LyleNemDonald/BlockchainRecomposition/blob/master/2BR1.png)
 
 1. Mixer gives an other user's address to Alice.
 2. Alice sends 1 Bitcoin there.
@@ -64,6 +68,8 @@ Which brings me to the next section.
 We don't really want to let Alice request as much address as she wants, since that would mean Alice can just ask all the addresses that are participating in the mix.  
 There might be several ways to solve it my idea is to make it expensive, and if attack is detected (meaning: many address is queried from the Mixer without funding it) then the Mixer can do something about it, like stop working or make the fee higher, or what have you. These are implementation details.  
 However making expensive degrades the user experience a little more, because it adds an additional step:  
+
+![](https://github.com/LyleNemDonald/BlockchainRecomposition/blob/master/2BR2.png)
 
 1. First pay the fee.  
 2. When confirmed get the address.  
