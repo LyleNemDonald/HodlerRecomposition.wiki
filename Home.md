@@ -8,7 +8,11 @@ Every so far proposed method that promises anonymity for Bitcoin users is volnur
 If a centralized Bitcoin mixers is honest, it can provide the strongest privacy for Bitcoin users. Unfortunately there is no way to know if they are indeed honest or not. But again, centralized mixers are also volnurable against Blockchain analysis.  
 Here **I propose a system where the mixer is not able to compromise the privacy of its users, the mixer does not hold private keys and the mixing technique is not volnurable to Blockchain analysis.** A disadvantage of this method is the mixer is not completely trustless, rather semi-trustless. It is trustless in a way that it cannot compromise the privacy of its users, but a malicious mixer can still steal money, while these losses can be minimized. The system will not be a target of malicious hackers, those who are looking for financial gain, since the mixer does not hold funds.  
 
-It might also be worth to note, it does work with Bitcoin, without modification of its protocol. Furthermore implementing this system is considerably easier for developers, than other methods, since it does not requires much Bitcoin programming that the normal developers are not too familiar with, thus it can be rolled out even within a month by a one-man developer team.
+It might also be worth to note, it does work with Bitcoin, without modification of its protocol. Furthermore implementing this system is considerably easier for developers, than other methods, since it does not requires much Bitcoin programming that the normal developers are not too familiar with, thus it can be rolled out even within a month by a one-man developer team.  
+
+## Just how strong anonymity is it?  
+
+I suspect this method practically can provide much stronger anonymity, than any of the privacy centric altcoin, since this method borrows the liquidity of Bitcoin and as far as the Blockchain is concerned BlockchainRecomposition makes every transaction look like a direct person-to-person transaction.
 
 ## Currently possible/ existing alternatives
 
@@ -38,7 +42,37 @@ The first problem we solve is that the transactions of the Mixer is recognizable
 - [ ] Mixer cannot steal
 
 One idea behind the system is that the **Mixer does not have to touch the Bitcoin network** at all. Why not let the users simply send money directly to each other?  
-For that we have to have a fix amount that can be mixed, let's say 1 Bitcoin.
+The reason is because it complicates the user experience and blockchain analysis did not pose practical threats for centralized mixers in the past, however the blockchain surveillance industry is rapidly developing. More and more ways to make educated guesses are emerging. I suspect this is the reason why we did not see similar privacy protecting methods created in the past.  
+  
+First let's fix an amount that can be mixed, let's say 1 Bitcoin.
 
 1. Mixer gives an other user's address to Alice.
-2. If Alice sent 0.1 Bitcoins
+2. Alice sends 1 Bitcoin there.
+3. Alice gives her Bitcoin address to the Mixer and waiting for someone else to fund it.  
+When Alice's transaction confirmed the Mixer can give her address to another user to fund it.  
+  
+This is a pure peer-to-peer exchange of bitcoins that cannot be recognized from the outside.  
+While it is extremely simple and could have been used almost from the beginning of Bitcoin, instead of the centralized mixers evolved in a way that they are themselves creating transactions. I suspect the reasons are:  
+- You have to use fixed amounts and that loweres the user experience.
+- Low user experience is not a good enough compromise for resisting a theoretical blockchain analysis attack (what will soon become a real threat, if not already is.)  
+- Resisting a blockchain analysis attack seems to be a minor threat when the main threat is that the mixer can deanonymizing you.  
+
+Which brings me to the next section.
+
+####But before that, we have a problem
+
+We don't really want to let Alice request as much address as she wants, since that would mean Alice can just ask all the addresses that are participating in the mix.  
+There might be several ways to solve it my idea is to make it expensive, and if attack is detected (meaning: many address is queried from the Mixer without funding it) then the Mixer can do something about it, like stop working or make the fee higher, or what have you. These are implementation details.  
+However making expensive degrades the user experience a little more, because it adds an additional step:  
+
+1. First pay the fee.  
+2. When confirmed get the address.  
+3. Continue the initial protocol and pay the address.  
+
+### Protect your privacy from the Mixer
+- [x] Ideally provides a high degree of privacy
+- [x] Blockchain analysis does not work on it
+- [x] Mixer cannot deanonymize its users
+- [ ] Mixer cannot steal
+
+Let's put together the final system.
