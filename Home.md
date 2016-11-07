@@ -94,9 +94,9 @@ Alternatively you can simply believe me that it indeed works this way.
 
 1. Alice, A requests a puzzle, z from the Mixer, M
 2. A with an other IP, A' requests an address for 0.1 bitcoins from M (totally unrealistic high fee).
-3. A' pays the address 1 btc, shows M she payed and gives a z* blinded z puzzle to M, too.
-4. M solves z*, the solution is e* and gives e* back to A'
-5. A unBlinds e*, that is e. So A now have the solution to her originally requested z puzzle.  
+3. A' pays the address 1 btc, shows M she payed and gives a z' blinded z puzzle to M, too.
+4. M solves z', let's call the solution is e' and gives this e' back to A'
+5. A unBlinds e', that is e. So A now have the solution to her originally requested z puzzle.  
 6. A sends showes M it solved the puzzle (sends e and z) and sends her bitcoin address to the M and waiting for someone to pay her.  
 
 The main thing to recognize M does not know whose puzzle it solved. So M has no idea A and A' are actually the same actors.
