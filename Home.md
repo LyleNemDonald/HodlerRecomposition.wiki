@@ -99,6 +99,6 @@ Alternatively you can simply believe me that it indeed works this way.
 5. A unBlinds e', that is e. So A now have the solution to her originally requested z puzzle.  
 6. A shows M it solved the puzzle (by sending back e) and sends her bitcoin address to the M and waiting for someone to pay her.  
 
-The main thing to recognize M does not know whose puzzle it solved. So M has no idea A and A' are actually the same actors.
+The main thing to recognize M does not know whose puzzle it solved, it could be even Bob's or Satoshi's. So M has no idea A and A' are actually the same actors.
 
 ### Conclusion
