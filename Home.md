@@ -103,7 +103,7 @@ The main thing to recognize M does not know whose puzzle it solved, it could be 
 
 ### Conclusion
 
-The privacy, provided by HodlerRecomposition, if implemented is poised to be the strongest we know today. Its only risk is the Mixer acting maliciously, therefore losing users losing money.  
+The privacy, provided by HodlerRecomposition, if implemented is poised to be the strongest we know today. Its only risk is the Mixer acting maliciously, by tricking the users paying to its own addresses.  
 But to put it in context:  
-This risk is lower than using a centralized Bitcoin wallet, like CoinBase or any Bitcoin exchange, where users tend to park their money for long periods of times.  
+This risk is lower than using a centralized Bitcoin wallet or any Bitcoin exchange, where users tend to park their money for long periods of times.  
 I would compare the risk to the risk of using ShapeShift. It enables you to exchange altcoins. You send bitcoin and altcoins come out. Actually the situation is even better, since HodlerRecomposition is not a target of those malicious hackers who are looking for financial gains, because it does not hold any money at any point of time, so there is nothing to steal from it.
