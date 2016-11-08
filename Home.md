@@ -65,9 +65,15 @@ Which brings me to the next section.
 
 ####But before that, we have a problem
 
-We don't really want to let Alice request as much address as she wants, since that would mean Alice can just ask all the addresses that are participating in the mix.  
-There might be several ways to solve it my idea is to make it expensive, and if attack is detected (meaning: many address is queried from the Mixer without funding it) then the Mixer can do something about it, like stop working or make the fee higher, or what have you. These are implementation details.  
-However making expensive degrades the user experience a little more, because it adds an additional step:  
+We don't really want to let Alice request many addresses without paying. What if Alice is a malicious actor that wants to deanonymize the mix? She can't really, but she could would be able to at least know all the addresses those are participating in the mix.  
+There might be several ways to solve this. I propose a clean and a dirty way.  
+##### Clean way  
+If Alice gives a public key to the Mixer, instead of her address, then Mixer can create infinite amount of addresses, those are only in control of Alice. So the Mixer can give a new address every time the malicious actor requests one and if the address not have been payed, then the address isn't participating in the mix.  
+In theory this is cool, but this would mean Alice would have to have a special Bitcoin wallet for that purpose.  
+Writing a Bitcoin wallet is a lot of work for developers, a barrier for adoption of the whole system, because users would have to be convinced to use this wallet, instead of their own. But also making the users use this special wallet would give some starting point for Blockchain surveillance companies of who's using this software, since they might be able to recognize the transactions those are made with this wallet.  
+
+##### Dirty way
+How about making asking for Bitcoin addresses expensive? This way the Mixer can make money, too. Asking for a Bitcoin address for a small percentage of the mix would prevent most of the attacks. It adds some extra time to the mix though, since you have to wait for confirmation.  
 
 ![](https://github.com/LyleNemDonald/HodlerRecomposition/blob/master/2BR2.png)
 
